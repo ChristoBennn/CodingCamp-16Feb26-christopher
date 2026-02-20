@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Todo List</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>My Todo List</h1>
+            <p class="subtitle">Organize your day, one task at a time</p>
+        </div>
+
+        <div class="input-section">
+            <div class="form-group">
+                <input type="text" id="taskInput" placeholder="What needs to be done?" class="task-input">
+                <input type="date" id="taskDate" class="task-date">
+                <button id="addBtn" class="add-btn">Add Task</button>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <h3>Filter by:</h3>
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="today">Today</button>
+            <button class="filter-btn" data-filter="week">This Week</button>
+            <button class="filter-btn" data-filter="month">This Month</button>
+            <button class="filter-btn" data-filter="year">This Year</button>
+        </div>
+
+        <div class="task-list-section">
+            <div id="taskList" class="task-list"></div>
+            <div id="emptyMessage" class="empty-message">No tasks yet. Add one to get started!</div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Task</h2>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="editTaskInput" placeholder="Task description">
+                <input type="date" id="editTaskDate">
+            </div>
+            <div class="modal-buttons">
+                <button id="saveEditBtn" class="modal-btn save-btn">Save</button>
+                <button id="cancelEditBtn" class="modal-btn cancel-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

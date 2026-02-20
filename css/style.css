@@ -1,0 +1,783 @@
+/* GLOBAL STYLES & RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY & BACKGROUND */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e9f0f5 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #0a4b88;
+}
+
+/* MAIN CONTAINER */
+/* Main wrapper for the entire app */
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    padding: 40px;
+    animation: slideUp 0.5s ease-out;
+}
+
+/* Animation for container appearing */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADER SECTION */
+/* Header wrapper */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Main title */
+.header h1 {
+    color: #4a7fd4;
+    font-size: 2.5em;
+    font-weight: 300;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+/* Subtitle text */
+.subtitle {
+    color: #6b8bb3;
+    font-size: 0.95em;
+    font-weight: 300;
+}
+
+/* INPUT SECTION (Text Input & Date Picker) */
+/* Container for input form */
+.input-section {
+    margin-bottom: 30px;
+}
+
+/* Row layout for inputs and button */
+.form-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Task text input field */
+.task-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px 16px;
+    border: 2px solid #e5e9f0;
+    border-radius: 12px;
+    font-size: 1em;
+    color: #101111;
+    background: #f9fbfd;
+    transition: all 0.3s ease;
+}
+
+/* Focus state for text input */
+.task-input:focus {
+    outline: none;
+    border-color: #6b8bb3;
+    box-shadow: 0 0 0 3px rgba(107, 139, 179, 0.1);
+    background: white;
+}
+
+/* Date picker input field */
+.task-date {
+    padding: 12px 16px;
+    border: 2px solid #e5e9f0;
+    border-radius: 12px;
+    font-size: 0.95em;
+    color: #0c0d0e;
+    background: #f9fbfd;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Focus state for date input */
+.task-date:focus {
+    outline: none;
+    border-color: #6b8bb3;
+    box-shadow: 0 0 0 3px rgba(107, 139, 179, 0.1);
+    background: white;
+}
+
+/* Add Task button */
+.add-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #5a8dd9 0%, #4a7fd4 100%);
+    color: white;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(90, 141, 217, 0.4);
+}
+
+/* Add button hover effect */
+.add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(74, 127, 212, 0.6);
+}
+
+/* Add button pressed effect */
+.add-btn:active {
+    transform: translateY(0);
+}
+
+/* FILTER SECTION (Time Period Filters) */
+/* Container for filter buttons */
+.filter-section {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f0f3f7;
+}
+
+/* Filter section heading */
+.filter-section h3 {
+    color: #2d3f5b;
+    font-size: 0.95em;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+/* Individual filter button */
+.filter-btn {
+    padding: 8px 16px;
+    margin-right: 8px;
+    margin-bottom: 8px;
+    border: 2px solid #e5e9f0;
+    border-radius: 20px;
+    background: white;
+    color: #4a7fd4;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+/* Filter button hover state */
+.filter-btn:hover {
+    border-color: #6b8bb3;
+    background: #f9fbfd;
+}
+
+/* Active/Selected filter button */
+.filter-btn.active {
+    background: linear-gradient(135deg, #5a8dd9 0%, #4a7fd4 100%);
+    color: white;
+    border-color: #4a7fd4;
+}
+
+/* TASK LIST SECTION */
+/* Task list wrapper */
+.task-list-section {
+    min-height: 200px;
+}
+
+/* Task list container */
+.task-list {
+    list-style: none;
+}
+
+/* Individual task item */
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: #f9fbfd;
+    border-radius: 12px;
+    border-left: 4px solid #7fa3ce;
+    transition: all 0.3s ease;
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Animation for new tasks appearing */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Task item hover effect */
+.task-item:hover {
+    background: white;
+    box-shadow: 0 4px 12px rgba(90, 141, 217, 0.2);
+    transform: translateX(4px);
+}
+
+/* Completed task styling */
+.task-item.completed {
+    opacity: 0.6;
+}
+
+/* Completed task text styling */
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: #6b8bb3;
+}
+
+/* Task content wrapper (text and date) */
+.task-content {
+    flex: 1;
+    cursor: pointer;
+}
+
+/* Task description text */
+.task-text {
+    display: block;
+    color: #2d3f5b;
+    font-size: 1.05em;
+    margin-bottom: 6px;
+    transition: all 0.3s ease;
+}
+
+/* Task date display */
+.task-date-display {
+    font-size: 0.85em;
+    color: #5a7a9e;
+}
+
+/* Action buttons container */
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Edit and Delete buttons styling */
+.edit-btn,
+.delete-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+/* Edit button */
+.edit-btn {
+    background: #bfd4ed;
+    color: #4a7fd4;
+}
+
+/* Edit button hover */
+.edit-btn:hover {
+    background: #a8c6e5;
+    color: #3a6fd4;
+}
+
+/* Delete button */
+.delete-btn {
+    background: #f0d4d4;
+    color: #c8848f;
+}
+
+/* Delete button hover */
+.delete-btn:hover {
+    background: #e8c8c8;
+    color: #a85a6f;
+}
+
+/* Empty message when no tasks */
+.empty-message {
+    text-align: center;
+    color: #6b8bb3;
+    font-size: 1.1em;
+    padding: 60px 20px;
+    display: none;
+}
+
+/* Show empty message */
+.empty-message.show {
+    display: block;
+}
+
+/* MODAL DIALOG (Edit Task) */
+/* Modal background overlay */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(45, 63, 91, 0.5);
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Show modal */
+.modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Modal content box */
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+    animation: slideUp 0.3s ease-out;
+}
+
+/* Modal header */
+.modal-header {
+    margin-bottom: 20px;
+}
+
+/* Modal title */
+.modal-header h2 {
+    color: #4a7fd4;
+    font-size: 1.5em;
+    font-weight: 300;
+}
+
+/* Modal body (input fields) */
+.modal-body {
+    margin-bottom: 20px;
+}
+
+/* Modal input fields */
+.modal-body input {
+    width: 100%;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    border: 2px solid #e5e9f0;
+    border-radius: 12px;
+    font-size: 1em;
+    color: #2d3f5b;
+    background: #f9fbfd;
+    transition: all 0.3s ease;
+}
+
+/* Modal input focus state */
+.modal-body input:focus {
+    outline: none;
+    border-color: #6b8bb3;
+    box-shadow: 0 0 0 3px rgba(107, 139, 179, 0.1);
+    background: white;
+}
+
+/* Modal buttons container */
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* Modal button styling */
+.modal-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Save button */
+.save-btn {
+    background: linear-gradient(135deg, #5a8dd9 0%, #4a7fd4 100%);
+    color: white;
+}
+
+/* Save button hover */
+.save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(90, 141, 217, 0.4);
+}
+
+/* Cancel button */
+.cancel-btn {
+    background: #f0f3f7;
+    color: #4a7fd4;
+}
+
+/* Cancel button hover */
+.cancel-btn:hover {
+    background: #e5e9f0;
+}
+
+/* RESPONSIVE DESIGN - TABLETS (768px and below) */
+@media (max-width: 768px) {
+    .container {
+        padding: 30px;
+        border-radius: 16px;
+    }
+
+    .header h1 {
+        font-size: 2.2em;
+    }
+
+    .header {
+        margin-bottom: 25px;
+    }
+
+    .form-group {
+        gap: 8px;
+    }
+
+    .task-input {
+        font-size: 1em;
+        padding: 11px 14px;
+    }
+
+    .task-date {
+        font-size: 0.9em;
+        padding: 11px 14px;
+    }
+
+    .add-btn {
+        padding: 11px 18px;
+        font-size: 0.95em;
+    }
+
+    .filter-section h3 {
+        font-size: 0.9em;
+    }
+
+    .filter-btn {
+        padding: 7px 14px;
+        font-size: 0.85em;
+        margin-right: 6px;
+        margin-bottom: 6px;
+    }
+
+    .task-item {
+        padding: 14px;
+        margin-bottom: 10px;
+    }
+
+    .task-text {
+        font-size: 1em;
+        margin-bottom: 5px;
+    }
+
+    .task-date-display {
+        font-size: 0.8em;
+    }
+
+    .edit-btn,
+    .delete-btn {
+        padding: 5px 10px;
+        font-size: 0.8em;
+    }
+}
+
+/* RESPONSIVE DESIGN - MOBILE (600px and below) */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .header h1 {
+        font-size: 1.8em;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+    }
+
+    .subtitle {
+        font-size: 0.9em;
+    }
+
+    .header {
+        margin-bottom: 20px;
+    }
+
+    .input-section {
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .task-input,
+    .task-date,
+    .add-btn {
+        width: 100%;
+        padding: 11px 14px;
+        font-size: 1em;
+        border-radius: 10px;
+    }
+
+    .task-input::placeholder {
+        font-size: 0.95em;
+    }
+
+    .add-btn {
+        padding: 12px 16px;
+        font-weight: 600;
+    }
+
+    .filter-section {
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+    }
+
+    .filter-section h3 {
+        font-size: 0.85em;
+        margin-bottom: 10px;
+    }
+
+    .filter-btn {
+        padding: 6px 12px;
+        font-size: 0.8em;
+        margin-right: 5px;
+        margin-bottom: 5px;
+        border-radius: 16px;
+    }
+
+    .task-list {
+        max-height: 60vh;
+        overflow-y: auto;
+        padding-right: 5px;
+    }
+
+    .task-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 12px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+        border-left: 3px solid #7fa3ce;
+    }
+
+    .task-content {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .task-text {
+        font-size: 0.95em;
+        margin-bottom: 4px;
+    }
+
+    .task-date-display {
+        font-size: 0.8em;
+    }
+
+    .task-actions {
+        width: 100%;
+        gap: 6px;
+    }
+
+    .edit-btn,
+    .delete-btn {
+        flex: 1;
+        padding: 8px 10px;
+        font-size: 0.75em;
+        border-radius: 8px;
+    }
+
+    .empty-message {
+        padding: 40px 15px;
+        font-size: 1em;
+    }
+
+    /* Modal responsive */
+    .modal-content {
+        width: 95%;
+        max-width: initial;
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    .modal-header h2 {
+        font-size: 1.3em;
+    }
+
+    .modal-body input {
+        padding: 10px 12px;
+        font-size: 1em;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    .modal-buttons {
+        gap: 8px;
+    }
+
+    .modal-btn {
+        padding: 10px;
+        font-size: 0.9em;
+        border-radius: 10px;
+    }
+}
+
+/* RESPONSIVE DESIGN - SMALL PHONES (480px and below) */
+@media (max-width: 480px) {
+    body {
+        padding: 8px;
+    }
+
+    .container {
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .header h1 {
+        font-size: 1.5em;
+        margin-bottom: 6px;
+    }
+
+    .subtitle {
+        font-size: 0.85em;
+    }
+
+    .header {
+        margin-bottom: 16px;
+    }
+
+    .form-group {
+        gap: 8px;
+    }
+
+    .task-input,
+    .task-date,
+    .add-btn {
+        padding: 10px 12px;
+        font-size: 0.95em;
+        border-radius: 8px;
+    }
+
+    .filter-section {
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+    }
+
+    .filter-section h3 {
+        font-size: 0.8em;
+        margin-bottom: 8px;
+    }
+
+    .filter-btn {
+        padding: 5px 10px;
+        font-size: 0.75em;
+        margin-right: 4px;
+        margin-bottom: 4px;
+        border-radius: 14px;
+    }
+
+    .task-item {
+        padding: 10px;
+        margin-bottom: 8px;
+        border-left-width: 2px;
+    }
+
+    .task-text {
+        font-size: 0.9em;
+        margin-bottom: 3px;
+        word-break: break-word;
+    }
+
+    .task-date-display {
+        font-size: 0.75em;
+    }
+
+    .task-actions {
+        gap: 4px;
+    }
+
+    .edit-btn,
+    .delete-btn {
+        padding: 6px 8px;
+        font-size: 0.7em;
+    }
+
+    .empty-message {
+        padding: 30px 10px;
+        font-size: 0.95em;
+    }
+
+    .modal-content {
+        padding: 16px;
+    }
+
+    .modal-header h2 {
+        font-size: 1.1em;
+    }
+
+    .modal-body input {
+        padding: 9px 10px;
+        font-size: 0.95em;
+        margin-bottom: 8px;
+    }
+
+    .modal-btn {
+        padding: 9px;
+        font-size: 0.85em;
+    }
+}
+
+/* RESPONSIVE DESIGN - EXTRA SMALL PHONES (360px and below) */
+@media (max-width: 360px) {
+    .header h1 {
+        font-size: 1.3em;
+        letter-spacing: 0px;
+    }
+
+    .subtitle {
+        font-size: 0.8em;
+    }
+
+    .task-input,
+    .task-date,
+    .add-btn {
+        font-size: 0.9em;
+    }
+
+    .filter-btn {
+        padding: 4px 8px;
+        font-size: 0.7em;
+        margin-right: 3px;
+    }
+
+    .task-text {
+        font-size: 0.85em;
+    }
+
+    .edit-btn,
+    .delete-btn {
+        padding: 5px 6px;
+        font-size: 0.65em;
+    }
+}
